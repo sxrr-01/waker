@@ -32,3 +32,5 @@ EOF
 chmod +x "$instdir"/wakeup.sh
 
 echo "alias lanwake='$instdir/wakeup.sh'" >> "$HOME/.bashrc"
+
+echo "Installed. Restart your Shell to make 'lanwake' available."
