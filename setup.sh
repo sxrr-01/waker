@@ -10,15 +10,12 @@ if [ -d "$instdir" ] && grep -qx "alias lanwake='$instdir/wakeup.sh'" "$HOME/.ba
     echo -e "\nAlready Installed, deleting $instdir, cleaning up .bashrc and reinstalling in 10 seconds. Ctrl+C to abort."
     sleep 10
     rm -rf "$instdir"
-    sed -i '/lanwake/d' ~/.bashrc
+    sed -i "\|^alias lanwake='${instdir}/wakeup\.sh'\$|d" "$HOME/.bashrc"
 fi
 
-echo -e "\nEnter Remote Username"
-read -r user
-echo -e "\nEnter Remote IP"
-read -r ip
-echo -e "\nEnter MAC Address of Target Device"
-read -r mac
+read -r -p "Enter Remote Username: " user
+read -r -p "Enter Remote IP: " ip
+read -r -p "Enter MAC Address of Target Device: " mac
 
 if [[ -z "$user" || -z "$ip" || -z "$mac" ]]; then
     echo -e "\nInput required for every field"
@@ -32,6 +29,6 @@ cat << EOF >> "$instdir"/wakeup.sh
 ssh $user@$ip "wakeonlan $mac"
 EOF
 
-chmod +x $instdir/wakeup.sh
+chmod +x "$instdir"/wakeup.sh
 
-echo "alias lanwake='"$instdir"/wakeup.sh'" >> ~/.bashrc
+echo "alias lanwake='$instdir/wakeup.sh'" >> "$HOME/.bashrc"
