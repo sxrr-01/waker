@@ -4,11 +4,11 @@ set -euo pipefail
 instdir="$HOME/waker"
 
 echo "Requires Wake-on-Lan to be set up on Target Device and 'wakeonlan' to be installed on Remote Machine."
-read -r -p "Press Enter to continue..."
+read -r -p "Press Enter to continue..." < /dev/tty
 
-read -r -p "Enter Remote Username: " user
-read -r -p "Enter Remote IP: " ip
-read -r -p "Enter MAC Address of Target Device: " mac
+read -r -p "Enter Remote Username: " user < /dev/tty
+read -r -p "Enter Remote IP: " ip < /dev/tty
+read -r -p "Enter MAC Address of Target Device: " mac < /dev/tty
 
 if [[ -z "$user" || -z "$ip" || -z "$mac" ]]; then
     echo -e "\nInput required for every field"
